@@ -11,7 +11,7 @@ $$\mathrm{SER}=\frac{\sum_n m_n}{\sum_n L_n},\qquad
 
 One error in a 99-step trace plus a correct one-step trace yields 1% pooled error and 50% exact trace accuracy. A macro-average of per-trace error rates would be about 0.51%. Report the denominator.
 
-For a soft model, report the [prediction protocol](theory.html) with the loss. A filtered predictor needs earlier observed outputs. A deployed input-only transducer may never receive them. Evaluate the extracted deterministic machine separately.
+For a soft model, report the [prediction protocol](iohmm.html#conditioning) with the loss. A filtered predictor needs earlier observed outputs. A deployed input-only transducer may never receive them. Evaluate the extracted deterministic machine separately.
 
 ## Check every input word
 
@@ -24,10 +24,10 @@ $$\forall w\in\Sigma^*,\qquad M(w)=H(w).$$
 3. If they differ, return $wa$. If they agree, enqueue the pair of successors with reaching word $wa$ unless already discovered.
 4. An empty queue proves equivalence. Every reachable pair agrees on its outputs and leads to another checked pair.
 
-Breadth-first order gives a shortest counterexample because an earlier mismatch would have been encountered at a shallower depth. There are at most $|Q_M||Q_H|$ pairs. Tracking one parent pointer per pair gives linear space in the number of pairs and $O(|\Sigma||Q_M||Q_H|)$ time. The small lab stores complete reaching words for readability.
+Breadth-first order gives a shortest counterexample because an earlier mismatch would have been encountered at a shallower depth. There are at most $|Q_M||Q_H|$ pairs. Tracking one parent pointer per pair gives linear space in the number of pairs and $O(|\Sigma||Q_M||Q_H|)$ time. The [trace lab](trace-lab.html) uses this search to find counterexamples and stores complete reaching words for readability.
 
 ## Why size can mislead
 
-Split state B into B and C with identical future outputs. Send B to C and C back to B on zero. As long as both return to A on one and emit the same symbol on each input, the extra state cannot be observed. Both copies are reachable. [Try the split-state preset](equivalence-lab.html).
+Split state B into B and C with identical future outputs. Send B to C and C back to B on zero. As long as both return to A on one and emit the same symbol on each input, the extra state cannot be observed. Starting in A, input **1** reaches B and **10** reaches C. The reachable pairs are $(A,A)$, $(B,B)$ and $(B,C)$. Each pair agrees on both outputs, and every successor belongs to this same set.
 
 Remove unreachable states and minimize before comparing sizes. If alphabets differ, specify a mapping and the treatment of missing inputs first. This product check applies to deterministic machines. Comparing probability distributions over all output words requires a different algorithm.

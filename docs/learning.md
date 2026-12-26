@@ -28,12 +28,11 @@ For Mealy outputs one can compare the **suffix replies** after reaching each pre
 
 Replace each discrete choice with a softmax row, unroll the resulting recurrence and optimize a loss over traces. After training, extract a deterministic machine by row-wise maximization and rerun the tests. Mixing paths and then taking an output argmax can disagree with taking the best edge at each step.
 
-| Method | Quantities fitted | Training signal |
-|---|---|---|
-| DiMA | Transition and emission logits, fixed start | Per-position focal or generalized cross-entropy loss |
-| Google Diff-FSM tutorial | Transition, readout and initial-state logits | Squared error, with experiments on state occupancy entropy |
-| IOHMM | Conditional transitions and emissions | Sequence likelihood via EM or gradient optimization |
+Choose the objective according to what the learner observes.
 
-The Google tutorial penalizes $H(\bar s)$ where $\bar s$ is the average state occupancy. A deterministic run alternating evenly between two states has $H(\bar s)=\log 2$ even though every individual state vector has zero entropy. The penalty therefore also rewards using fewer states.
+- For a [relaxed Mealy machine](machines.html#soft), use a loss at each position when the deployed system must run from inputs alone.
+- For an [IOHMM](iohmm.html#conditioning), maximize the conditional likelihood of the observed output sequence, summing over hidden paths.
+- For an [HMM](hmm.html), maximize the likelihood of an observation sequence without an external input stream.
+- For a [WFST decoder](wfst.html#training), adjust path scores so that paths spelling the reference transcript receive more probability mass.
 
-[Derive the two forward passes](theory.html) or [look up the sources](bibliography.html).
+These choices determine which terms enter the loss. The optimizer is a separate choice. For example, the same categorical IOHMM likelihood can be optimized using expected counts or gradients.

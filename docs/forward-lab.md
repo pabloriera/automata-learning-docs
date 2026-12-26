@@ -19,4 +19,4 @@ Compare input-only prediction with output-conditioned filtering. Both use the sa
 
 **p** and **c** give the probability of the observed symbol before updating the state. **s(B)** and **α(B)** give the mass on B after the update. Each transition error sends the machine to the opposite of the intended destination. Output errors flip the emitted bit independently.
 
-Flip the second output and inspect row three. Only the filtered prediction changes there. Set transition error to zero and the two recurrences coincide. The output error slider starts at 1% to keep all log scores finite. [Work through the equations](theory.html).
+Flip the second output and inspect row three. Only the filtered prediction changes there. Set transition error to zero and the two recurrences coincide. The output error slider starts at 1% to keep all log scores finite. Compare the [input-only recurrence](machines.html#soft) with the [filtered recurrence](iohmm.html#conditioning).

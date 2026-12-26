@@ -13,7 +13,7 @@ function table(headers, rows) {
   return '<div class="scroll"><table><thead><tr>'+header+'</tr></thead><tbody>'+body+'</tbody></table></div>';
 }
 
-function home() {
+function replayTrace() {
   const input = '10110', {states, output} = run(target, input);
   let t = 0;
   function show() {
@@ -109,41 +109,6 @@ function forwardLab() {
   update();
 }
 
-function equivalenceLab() {
-  let machine;
-  function check() {
-    const {witness,pairs} = compare(target,machine);
-    $('status').textContent = witness ? 'Shortest counterexample · '+witness :
-      'Equivalent on every input · '+pairs.length+' reachable state pairs';
-    $('result').innerHTML = (witness ? table(['Input','Target','Candidate'],
-      [[witness,run(target,witness).output,run(machine,witness).output]]) : '') +
-      '<h3>Discovered state pairs</h3>'+table(['Access word','Target','Candidate'],
-      pairs.map(([p,q,w])=>[w || 'ε',nameOf(p),nameOf(q)]));
-  }
-  function load() {
-    const preset = $('preset').value;
-    machine = preset==='copy' ? target.map(row=>row.map(edge=>edge.slice())) :
-      [[[0,0],[1,0]],[[2,1],[0,1]],[[1,1],[0,preset==='fault'?0:1]]];
-    const select = (i,x,k,n) => {
-      const label = (k?'Output':'Next state')+' from '+nameOf(i)+' on '+x;
-      const options = Array.from({length:n},(_,j)=>'<option value="'+j+'" '+
-        (j===machine[i][x][k]?'selected':'')+'>'+(k?j:nameOf(j))+'</option>');
-      return '<select aria-label="'+label+'" data-edge="'+[i,x,k].join(',')+'">'+options.join('')+'</select>';
-    };
-    $('editor').innerHTML = table(['Source','Input','Next state','Output'],machine.flatMap((row,i)=>
-      row.map((_,x)=>[nameOf(i),x,select(i,x,0,machine.length),select(i,x,1,2)])));
-    check();
-  }
-  $('editor').onchange = e => {
-    const [i,x,k] = e.target.dataset.edge.split(',');
-    machine[i][x][k] = Number(e.target.value);
-    check();
-  };
-  $('preset').onchange = load;
-  $('reset').onclick = load;
-  load();
-}
-
 function bibliography() {
   const entries = Array.from(document.querySelectorAll('.csl-entry'));
   $('filter').oninput = () => {
@@ -154,6 +119,6 @@ function bibliography() {
   $('filter').oninput();
 }
 
-const actions = {index: home, 'trace-lab': traceLab, 'forward-lab': forwardLab,
-                 'equivalence-lab': equivalenceLab, bibliography};
+const actions = {project: replayTrace, 'trace-lab': traceLab, 'forward-lab': forwardLab,
+                 bibliography};
 actions[document.body.dataset.page]?.();

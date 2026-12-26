@@ -5,9 +5,17 @@ nocite: |
 
 # Bibliography
 
-For active learning, start with [Angluin](#ref-angluin1987). For passive Mealy learning and extraction, see [Aichernig et al.](#ref-aichernig2024). Compare the [IOHMM paper](#ref-bengio1994) with the [Diff-FSM tutorial](#ref-diff2022) and the [WFST survey](#ref-mohri2002).
+## Reading by topic
 
-The DiMA discussion follows the project manuscript *DiMA: Learning Mealy Machines Directly using Gradient Descent*. The public reading list below is limited to sources with external links.
+- [Weighted transducers in speech recognition](#ref-mohri2002) and [differentiation through WFSTs](#ref-hannun2020)
+- [Probabilistic acceptance](#ref-rabin1963), [input-output HMMs](#ref-bengio1994) and [hidden Markov models](#ref-rabiner1989)
+- [Active learning](#ref-angluin1987), [passive Mealy learning and extraction](#ref-aichernig2024) and [differentiable finite-state machines](#ref-diff2022)
+
+## Project manuscript {#dima}
+
+Darío Turco, Sebastián Uchitel and Víctor Braberman. *DiMA: Learning Mealy Machines Directly using Gradient Descent*. See [position-wise objectives](machines.html#soft) for the corresponding recurrence and loss functions.
+
+## Public references
 
 [Download the BibTeX file](references.bib)
 

@@ -6,7 +6,7 @@
 :   A pair of aligned input and output words from one reset. A run additionally records the visited states.
 
 **Access word**
-:   A word that reaches a given state from reset. In the split machine, 10 reaches C.
+:   A word that reaches a given state from reset. In the [split machine](metrics.html#why-size-can-mislead), 10 reaches C.
 
 **Distinguishing suffix**
 :   A continuation on which two states produce different replies. For parity states A and B, a single 0 suffices.

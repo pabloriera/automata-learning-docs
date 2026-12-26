@@ -9,10 +9,19 @@ DOCS = ROOT / "docs"
 OUT = ROOT / "_site"
 GROUPS = {
     "Introduction": {"index": "Overview", "project": "Learning from traces"},
-    "Methods": {"machines": "Mealy machines", "learning": "Learning algorithms",
-                "theory": "DiMA and IOHMMs", "metrics": "Metrics and equivalence"},
-    "Labs": {"trace-lab": "Trace lab", "forward-lab": "Forward lab",
-             "equivalence-lab": "Equivalence lab"},
+    "Methods": {
+        "definitions": "Definitions Summary",
+        "wfst": "WFST",
+        "probabilistic-automata": "Probabilistic automata",
+        "iohmm": "IOHMM",
+        "hmm": "HMM",
+        "machines": "Mealy machines",
+    },
+    "Learning and evaluation": {
+        "learning": "Learning algorithms",
+        "metrics": "Metrics and equivalence",
+    },
+    "Labs": {"trace-lab": "Trace lab", "forward-lab": "Forward lab"},
     "Reference": {"bibliography": "Bibliography", "knowledge": "Knowledge base"},
 }
 PAGES = {key: title for group in GROUPS.values() for key, title in group.items()}

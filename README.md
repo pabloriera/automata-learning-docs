@@ -6,18 +6,22 @@ A documentation site about learning finite-state input-output behavior from trac
 
 ## Start here
 
-If you downloaded the archive, extract it and open `_site/index.html` in a modern browser. All computations and math rendering work offline. The generated directory is ignored by Git.
+After building the site, open `_site/index.html` in a modern browser. All computations and math rendering work offline. The generated directory is ignored by Git.
 
 | Source | Question |
 |---|---|
-| [Learning from traces](docs/project.md) | What does the data leave undetermined? |
+| [Overview](docs/index.md) | What does it mean to learn an automaton? |
+| [Learning from traces](docs/project.md) | What do the data leave undetermined? |
+| [Definitions Summary](docs/definitions.md) | What changes across the five model families? |
+| [WFST](docs/wfst.md) | How can we learn path scores for an ASR decoder? |
+| [Probabilistic automata](docs/probabilistic-automata.md) | How do acceptance probabilities differ from stochastic replies? |
+| [IOHMM](docs/iohmm.md) | How do earlier replies affect the state posterior? |
+| [HMM](docs/hmm.md) | How can hidden states generate observations without a separate input? |
 | [Mealy machines](docs/machines.md) | How do transition and emission tables describe a transducer? |
 | [Learning algorithms](docs/learning.md) | How do enumeration, merging, queries and gradient methods differ? |
-| [DiMA and IOHMMs](docs/theory.md) | When does an observed output alter the next state distribution? |
 | [Metrics and equivalence](docs/metrics.md) | How can two machines agree on every input? |
 | [Trace lab](docs/trace-lab.md) | Which of 256 tables explain the observations? |
 | [Forward lab](docs/forward-lab.md) | What changes when the second observation flips? |
-| [Equivalence lab](docs/equivalence-lab.md) | Can a three-state machine be equivalent to a two-state one? |
 | [Glossary](docs/knowledge/index.md) and [BibTeX](docs/knowledge/references.bib) | Which conventions and sources are used? |
 
 The trace lab fits machines exactly by enumeration. The forward lab evaluates fixed parameters. It does not train a model or reproduce a benchmark. All examples are synthetic.
